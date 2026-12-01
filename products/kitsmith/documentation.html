@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Full KitSmith setup, controls, mesh combining, atlas generation and technical documentation."><link rel="icon" href="data:,"><title>KitSmith documentation | Incline Studio</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/site.css"><script defer src="/assets/js/site.js"></script></head><body><nav class="topnav" aria-label="Main navigation"><div class="wrap"><a class="brand" href="/">Incline Studio</a><a href="/products/kitsmith/">KitSmith</a><a href="/products/envium/">Envium</a><a href="/tutorials/">Tutorials</a><a href="/products/kitsmith/documentation.html">Docs</a><a class="cta" href="/support/">Support</a></div></nav><main class="wrap"><p class="breadcrumb"><a href="/products/kitsmith/">KitSmith</a> / Documentation</p><section id="docs" style="scroll-margin-top:70px">
+    <div class="sec-head">
+      <h2>KitSmith documentation</h2>
+      <p>Setup and user guide for the current build: the KitSmith prefab and its three components, controls, placing and rotation, making prefab arrays, the prefab palette, Organizer, inspector colors, undo, mesh combine, the texture atlas combine, limits, and code summaries. KitSmith lives in <code>Assets/InclineStudio/KitSmith/</code>. Tested on Unity 6000.0.85f2 and 6000.6.4f1 with URP, HDRP, and Built-in.</p>
+    </div>
+
+    <nav class="docs-nav" aria-label="Documentation sections">
+      <a href="#doc-start">Getting started</a>
+      <a href="#doc-keys">Controls</a>
+      <a href="#doc-placing">Placing &amp; moving</a>
+      <a href="#doc-rotation">Rotation axis</a>
+      <a href="#doc-arrays">Making prefab arrays</a>
+      <a href="#doc-palette">Prefab palette</a>
+      <a href="#doc-organizer">Organizer</a>
+      <a href="#doc-colors">Inspector colors</a>
+      <a href="#doc-undo">Undo / Redo</a>
+      <a href="#doc-combiner">Mesh combine</a>
+      <a href="#doc-atlas">Texture atlas</a>
+      <a href="#doc-limits">Limits</a>
+      <a href="#doc-code">Code summaries</a>
+    </nav>
+
+    <article class="doc-block" id="doc-start">
+      <h3><span class="no">01</span>Getting started</h3>
+      <p>Drag <code>Prefabs/KitSmith.prefab</code> into the scene. It carries the three components you work with:</p>
+      <ul>
+        <li><strong>Constructor:</strong> places prefabs and manages the hologram ghost, the snap grid, and rotation.</li>
+        <li><strong>Organizer:</strong> assigns selected objects to a parent, copies positions, and creates new parent objects.</li>
+        <li><strong>MeshCombiner:</strong> combines meshes, plain or with a texture atlas.</li>
+      </ul>
+      <ol class="steps">
+        <li><b>Add the prefab</b>Drag <code>Prefabs/KitSmith.prefab</code> into your scene.</li>
+        <li><b>Assign Prefab Arrays</b>Create a PrefabArray asset for each group of prefabs and assign the assets to the Constructor's <strong>Prefab Arrays</strong> list. Each group becomes one collapsible section in the palette, with its own color. See <a href="#doc-arrays">Making prefab arrays</a> for the full setup.</li>
+        <li><b>Check Color Settings</b>The Constructor's <strong>Color Settings</strong> field takes an Inspector Color Settings asset; one is provided at <code>Settings/InspectorColorSettings.asset</code>. See <a href="#doc-colors">Inspector colors</a>.</li>
+        <li><b>Check key bindings</b>Key bindings live on the <strong>ConstructorSettings</strong> asset. See <a href="#doc-keys">Controls</a> for the defaults.</li>
+        <li><b>Start placing</b>Click a prefab in the palette to start its hologram ghost, then press <kbd>B</kbd> to place it. See <a href="#doc-placing">Placing and moving</a>.</li>
+      </ol>
+      <div class="callout"><p><strong>Tested configuration:</strong> Unity 6000.0.85f2 and 6000.6.4f1 with URP, HDRP, and Built-in. KitSmith lives in <code>Assets/InclineStudio/KitSmith/</code>. The atlas combine is editor-only: it needs TextureImporter access, so it does not run at runtime.</p></div>
+    </article>
+
+    <article class="doc-block" id="doc-keys">
+      <h3><span class="no">02</span>Controls</h3>
+      <p>Key bindings live on the <strong>ConstructorSettings</strong> asset. The defaults are:</p>
+      <table>
+        <thead><tr><th>Key</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>B</kbd></td><td>Place the hologram prefab (build key), or drop an object being moved</td></tr>
+          <tr><td><kbd>1</kbd></td><td>Move the selected object</td></tr>
+          <tr><td><kbd>C</kbd></td><td>Rotate the hologram 45 degrees</td></tr>
+          <tr><td><kbd>V</kbd></td><td>Rotate the hologram 1 degree (fine tuning)</td></tr>
+          <tr><td><kbd>X</kbd></td><td>Cycle the rotation axis (Y, X, Z)</td></tr>
+          <tr><td><kbd>3</kbd> / <kbd>4</kbd></td><td>Raise / lower the grid height</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>Reset the grid height</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Cancel a move, or exit build mode</td></tr>
+          <tr><td><kbd>Left Ctrl</kbd></td><td>Ignore raycast while placing</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="doc-block" id="doc-placing">
+      <h3><span class="no">03</span>Placing and moving</h3>
+      <ul>
+        <li>Click a prefab in the palette to start its hologram ghost, then press <kbd>B</kbd> to place it. The ghost is a transient preview: it is never undoable, so Ctrl+Z removes the last real placement, not the preview.</li>
+        <li>To move a placed object, select it and press <kbd>1</kbd>, drag it, then press <kbd>B</kbd> to drop it at the new position.</li>
+        <li><kbd>Esc</kbd> while moving cancels the move outright: the object goes back to the position (and layer) it had when you pressed <kbd>1</kbd>, and nothing is deleted.</li>
+        <li>Deselecting the Constructor mid-move restores the object the same way.</li>
+        <li>Use <kbd>3</kbd> / <kbd>4</kbd> to raise or lower the grid height. <kbd>Space</kbd> resets the grid height. Hold <kbd>Left Ctrl</kbd> to ignore raycast while placing.</li>
+      </ul>
+      <div class="callout"><p><strong>Tip:</strong> The hologram ghost is only visible when Gizmos are turned on in the Scene view. If you pick a prefab from the palette and cannot see the ghost, turn Gizmos on in the Scene view toolbar.</p></div>
+    </article>
+
+    <article class="doc-block" id="doc-rotation">
+      <h3><span class="no">04</span>Rotation axis</h3>
+      <p><kbd>C</kbd> rotates the hologram 45 degrees, <kbd>V</kbd> rotates it 1 degree. Both turn it around the current rotation axis:</p>
+      <ul>
+        <li><strong>Y</strong> (default): turns the piece to face another direction.</li>
+        <li><strong>X</strong>: tips the piece forward. Two <kbd>C</kbd> presses (90 degrees) lays a wall flat.</li>
+        <li><strong>Z</strong>: tips the piece sideways.</li>
+      </ul>
+      <p>The axis is the <strong>Rotation Axis</strong> field on the Constructor (Y by default). Press <kbd>X</kbd> while placing to cycle Y, X, Z, Y, and the field updates to show the new axis. The binding is the <strong>Cycle Rotation Axis Key</strong> in ConstructorSettings (X by default); <kbd>C</kbd> and <kbd>V</kbd> stay the rotate keys. Rotation is around the world axes, so X tips a piece forward no matter which way it is facing.</p>
+    </article>
+
+    <article class="doc-block" id="doc-arrays">
+      <h3><span class="no">05</span>Making prefab arrays</h3>
+      <p>The palette is built from prefab groups, and each group is a <strong>PrefabArrays</strong> ScriptableObject asset: one asset per group. You create the asset, fill it with that group's prefabs, then assign it to the Constructor. Work through these steps once for each group you want in the palette:</p>
+      <ol class="steps">
+        <li><b>Create the asset</b>In the Project window, right-click and choose <strong>Create &gt; InclineStudio &gt; PrefabArray</strong>. A new PrefabArray asset appears in the folder you right-clicked in.</li>
+        <li><b>Name it after the group</b>The asset's name becomes the group name shown in the palette, so rename the asset to the name you want on the group's header, for example "Walls" or "Furniture".</li>
+        <li><b>Fill the Prefabs list</b>Select the asset to open it in the Inspector and find its <strong>Prefabs</strong> list. Set the list size to the number of prefabs in this group, then drag each prefab into a slot in the list.</li>
+        <li><b>Assign it to the Constructor</b>Select the KitSmith object in the scene and find the Constructor's <strong>Prefab Arrays</strong> list. Add an entry to the list, then drag the PrefabArray asset into that entry.</li>
+        <li><b>Repeat for each group</b>Make one asset per group and add each one to the Prefab Arrays list. Every group gets its own collapsible section in the palette, under its asset's name, and its own color from the group color list (see <a href="#doc-colors">Inspector colors</a>).</li>
+      </ol>
+      <p>A typical setup is a handful of assets, one per kind of piece: one for walls, one for floors, one for props, and so on. Each asset holds only its own group's prefabs, so adding a piece later is just adding it to the right asset's Prefabs list, and adding a whole new group is one more asset and one more entry in the Prefab Arrays list.</p>
+      <div class="callout"><p><strong>Empty slots are fine:</strong> an empty entry in the Constructor's Prefab Arrays list is tolerated, so you can add entries ahead of time or leave a slot blank without breaking the palette. The groups that do have an asset assigned show up as normal.</p></div>
+    </article>
+
+    <article class="doc-block" id="doc-palette">
+      <h3><span class="no">06</span>Prefab palette</h3>
+      <p>The palette shows one button per prefab, grouped under collapsible group headers. Each group is a PrefabArray asset assigned to the Constructor (see <a href="#doc-arrays">Making prefab arrays</a>).</p>
+      <ul>
+        <li>Each button caches its prefab's preview image the first time it is asked for, and the Inspector repaints while any preview is still generating, so the images pop in instead of sitting on "Loading...".</li>
+        <li>While a preview is loading the button shows the prefab's name, so it is always clickable and identifiable; once the image is ready the button shows it (hovering shows the name as a tooltip).</li>
+        <li>Each image is copied into a texture the editor owns as soon as it arrives, because Unity's preview cache evicts images when too many are in flight (large groups, several groups open): without the copy the button flips back to the prefab name whenever its image is evicted.</li>
+        <li>Every prefab gets exactly one stable button no matter what the previews are doing, and group numbering no longer desyncs, so a click spawns the prefab on the button you pressed.</li>
+      </ul>
+    </article>
+
+    <article class="doc-block" id="doc-organizer">
+      <h3><span class="no">07</span>Organizer</h3>
+      <p>The Organizer works with objects already in your scene:</p>
+      <ul>
+        <li><strong>Copy Position:</strong> copies the selected object's position to the clipboard value.</li>
+        <li><strong>Create New Object:</strong> creates a new parent object.</li>
+        <li><strong>Assign To Object:</strong> parents the selected objects to the chosen object, restoring parenting, position, and name on undo. With <strong>Combine Meshes</strong> on, it also combines their meshes (same as the MeshCombiner's plain combine).</li>
+      </ul>
+      <p>If the target already has a combined mesh, adding more pieces merges that old mesh into the new combine instead of deleting it, the same as the MeshCombiner.</p>
+    </article>
+
+    <article class="doc-block" id="doc-colors">
+      <h3><span class="no">08</span>Inspector colors</h3>
+      <p>The inspector is colorful: the whole inspector sits on the inspector background color, the "Prefab Groups" header takes the header color, each group header takes its own color from the group color list (cycling back to the first color when there are more groups than colors), and the palette area behind the buttons takes a pale tint of the group color on the light theme or a dark tint on the dark theme, so the images and names stay readable either way. Each prefab button is the plain Unity button, with a 2 pixel frame in the button border color around it.</p>
+      <p>The Organizer and Mesh Combiner inspectors use the same colors: they sit on the inspector background color too, their action buttons sit on a pale or dark tint of the header color, and each button gets the same border frame.</p>
+      <div class="callout"><p><strong>Readability:</strong> the background color only colors the panel behind the controls, never the controls themselves: toggles, sliders, and fields keep their normal look whatever color and alpha the background is set to, so they stay readable on a dark or translucent background.</p></div>
+      <h4>Changing the colors</h4>
+      <p>The colors live in the <strong>Inspector Color Settings</strong> asset (<code>Settings/InspectorColorSettings.asset</code>), already assigned to the Constructor's <strong>Color Settings</strong> field. To change them, edit the asset:</p>
+      <ul>
+        <li><code>inspectorBackgroundColor</code> for the whole inspector</li>
+        <li><code>headerColor</code> for the section header</li>
+        <li><code>groupColors</code> for the per-group cycle (add or remove entries to taste)</li>
+        <li><code>buttonBorderColor</code> for the frame around each prefab button</li>
+      </ul>
+      <p>To turn colors off, uncheck <code>colorsEnabled</code> on the asset and the inspector goes back to plain. To use a different set of colors, create a new one (right-click in the Project window, Create, InclineStudio, Inspector Color Settings) and drag it onto the Constructor's <strong>Color Settings</strong> field.</p>
+      <p>The Organizer and Mesh Combiner need no assignment of their own: they use the Constructor's color settings when one is on the same object, otherwise the project's Inspector Color Settings asset, and the built-in default colors when there is none. A Constructor with no color settings assigned resolves the same way. Pick mid-tone colors: very dark or very light colors can be hard to read in the opposite theme.</p>
+    </article>
+
+    <article class="doc-block" id="doc-undo">
+      <h3><span class="no">09</span>Undo / Redo</h3>
+      <p>One Ctrl+Z undoes one whole action, and Ctrl+Y redoes it:</p>
+      <table>
+        <thead><tr><th>Action</th><th>Undo step</th></tr></thead>
+        <tbody>
+          <tr><td>Place a prefab with the build key (<kbd>B</kbd>)</td><td>Removes the placed object (prefab link kept)</td></tr>
+          <tr><td>Move a selected object (key <kbd>1</kbd>, then <kbd>B</kbd> to drop)</td><td>Restores the original position AND the original layer. The move is recorded once at the start of the drag, so it is a single step.</td></tr>
+          <tr><td>Organizer: Assign To Object</td><td>Restores parenting, position, and name for the whole assign</td></tr>
+          <tr><td>Organizer: Create New Object</td><td>Removes the created object</td></tr>
+          <tr><td>Organizer: Copy Position</td><td>Restores the previous position value</td></tr>
+          <tr><td>Mesh combine (both modes)</td><td>Restores the originals (re-activates them) and removes the combined object(s)</td></tr>
+        </tbody>
+      </table>
+      <p>Deliberately NOT undoable: the hologram ghost. It is a transient preview, created with a plain <code>Instantiate</code> and killed with <code>DestroyImmediate</code>. Registering it would make Ctrl+Z delete the preview instead of the last real placement.</p>
+    </article>
+
+    <article class="doc-block" id="doc-combiner">
+      <h3><span class="no">10</span>Mesh combine</h3>
+      <p><code>MeshCombiner</code> has two buttons: <strong>Combine</strong> and <strong>Combine With Texture Atlas</strong>.</p>
+      <ul>
+        <li><strong>Combine:</strong> one combined mesh per distinct material, so multi-material selections keep their look instead of collapsing onto the first object's material.</li>
+        <li><strong>Combine With Texture Atlas:</strong> packs every source map into its own atlas, then combines everything into ONE mesh with ONE material. One draw call no matter how many source materials there were. See the <a href="#doc-atlas">next section</a>.</li>
+      </ul>
+      <p>Both modes show a progress bar while they work (collecting, packing, building each atlas, remapping UVs, saving, combining), which clears when the combine finishes.</p>
+      <p>In both modes the combined mesh is always a new child of the Parent Object (named <code>Combined (...)</code> / <code>Combined Atlas</code>), never the parent or root object itself. And if the parent already has a combined mesh, adding more pieces merges that old mesh into the new combine instead of deleting it. Same for Organizer's Assign To Object with Combine Meshes on.</p>
+    </article>
+
+    <article class="doc-block" id="doc-atlas">
+      <h3><span class="no">11</span>Texture atlas combine</h3>
+      <p>Options on the MeshCombiner component:</p>
+      <table>
+        <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Atlas Size</td><td>2048 by default. The atlas grows automatically (doubling, up to 8192) when the textures would otherwise be packed smaller than their source, so a detailed texture keeps its full resolution instead of smearing; the combine summary line reports the final size. Every map atlas is this size, so a full set (albedo + normal + metallic + occlusion + height) is five textures of this size in memory.</td></tr>
+          <tr><td>Atlas Padding</td><td>2 px between packed textures. Raised to at least 8 automatically when any source has a height map, so parallax samples stay inside their tile.</td></tr>
+          <tr><td>Save Atlas Assets</td><td>On by default. Saves the atlas textures (<code>.asset</code>s, so their exact packed pixels survive a reload with no PNG re-import or recompression) and the atlas <code>.mat</code> under <code>Assets/InclineStudio/KitSmith/GeneratedAtlases/</code> (named after the parent object, unique names if one already exists), so the combined mesh keeps working after a reload. The saved atlases are stored uncompressed (no DXT1) so fine detail like grid lines is not smeared by block compression, and they keep their mipmaps so a surface seen from a distance stays crisp instead of aliasing into a smear (the packing padding keeps any mipmap bleed to the tile edges), and they use anisotropic filtering (level 8) so a floor seen at a shallow angle keeps its grid lines sharp on the far side instead of squishing together. Turn it off and the atlases only live in memory for this session.</td></tr>
+        </tbody>
+      </table>
+      <div class="codeblock">Assets/InclineStudio/KitSmith/GeneratedAtlases/</div>
+      <h4>How it works</h4>
+      <p>Each distinct source material (its maps plus the scalars baked into them) becomes one tile. The albedo tiles are packed with <code>Texture2D.PackTextures</code>; every other map atlas is built into the SAME tile layout, so one set of remapped UVs samples all of them. Each source mesh is copied (the original shared mesh is never mutated), its UVs are remapped into its tile, and all remapped meshes are combined into one mesh. Material colour is baked into the albedo tile, and the atlas material itself is white, on the pipeline shader for your project (URP Lit, HDRP Lit, or Standard). Source textures that are not readable are made readable (via the TextureImporter) or copied through a RenderTexture.</p>
+      <h4>One atlas per map type</h4>
+      <p>One atlas is built per map type, and only when some source has that map (or a scalar that needs baking):</p>
+      <table>
+        <thead><tr><th>Atlas</th><th>File / property</th><th>How it is built</th></tr></thead>
+        <tbody>
+          <tr><td>Albedo</td><td><code>_Atlas.asset</code>, <code>_BaseMap</code></td><td>Found by property scan, so a map carried on a standard or non-standard property name is still picked up. Colour baked into the tile.</td></tr>
+          <tr><td>Normal</td><td><code>_Atlas_Normal.asset</code>, <code>_BumpMap</code></td><td>Found by property scan, like the albedo. Saved as a linear normal map (never sRGB), with bump scale baked into the normals, so the atlas material runs <code>_BumpScale</code> at 1. Materials with no normal map get a flat-normal tile. A compressed normal map is unpacked from the layout it actually stores (DXT5nm keeps X in alpha and Y in green), so a normal atlas tile stays blue like its source instead of coming out pink.</td></tr>
+          <tr><td>Metallic</td><td><code>_Atlas_Metallic.asset</code>, <code>_MetallicGlossMap</code></td><td>R = metallic, A = smoothness. Sources: <code>_MetallicGlossMap</code> (R metallic, A smoothness), URP <code>_MaskMap</code> (R metallic, A smoothness), or a packed occlusion / roughness / metallic map (its B channel). Metallic and smoothness scalars are baked in, so the atlas material runs <code>_Metallic</code> / <code>_Smoothness</code> at 1. Materials with no metallic data get a solid tile from their scalars (metallic 0, smoothness 0.5 by default).</td></tr>
+          <tr><td>Occlusion</td><td><code>_Atlas_Occlusion.asset</code>, <code>_OcclusionMap</code></td><td>URP samples the green channel. Sources: <code>_OcclusionMap</code>, <code>_MaskMap</code> (G), or a packed occlusion / roughness / metallic map (its R channel). Occlusion strength is baked in, so the atlas material runs <code>_OcclusionStrength</code> at 1. Materials with no occlusion data get a white tile.</td></tr>
+          <tr><td>Height</td><td><code>_Atlas_Height.asset</code>, <code>_ParallaxMap</code></td><td>URP parallax samples the green channel with 0.5 as zero offset, so the parallax scale is baked in as h' = 0.5 + (h - 0.5) * scale and the atlas material runs <code>_Parallax</code> at 1. Only built when a source has a height map with a non-zero parallax scale. Materials with no height map get a mid-grey tile.</td></tr>
+        </tbody>
+      </table>
+      <h4>Tangents</h4>
+      <p>The combined mesh gets its tangents recalculated whenever a normal map is in use, by default. Some models are imported with tangents set to None, so a combine can mix sources that carry tangents with sources that do not, and the combined mesh ends up with a tangents array that is only good for some of its vertices. Recalculating from the final (atlas-remapped) UVs gives every vertex a correct tangent, and it also replaces any stale authored tangents that were made for the original UVs. Without it, a model imported without tangents can go dark as soon as a normal map is applied, even though it looks fine with bump scale at 0.</p>
+      <h4>Custom shaders and packed maps</h4>
+      <p>Materials on custom shaders are handled by the same scan: if a shader carries its albedo or its normal map on a non-standard property name, the scan still finds those maps and atlases them instead of dropping them. A packed map that stores several channels in one texture is split into its channels for the matching atlases: R = occlusion, G = roughness, B = metallic, with smoothness taken as 1 minus roughness. Scalar values that multiply those channels, and the shader's bump strength, are baked into the tiles the same way the standard scalars are, so the combined result keeps the material's original look as closely as the single atlas material allows.</p>
+      <h4>HDRP</h4>
+      <p>In an HDRP project the atlas material is HDRP Lit, which has different property names and no separate metallic or occlusion map, so the combine adapts:</p>
+      <ul>
+        <li><strong>Albedo</strong> goes on <code>_BaseColorMap</code>, normals on <code>_NormalMap</code> (with <code>_NormalScale</code> at 1).</li>
+        <li><strong>Metallic, occlusion, and smoothness</strong> are combined into one <code>_Atlas_Mask.asset</code> on <code>_MaskMap</code>: R = metallic, G = occlusion, B = detail mask (set to 1, no detail map on the atlas material), A = smoothness. The mask channels are used as-is by HDRP Lit, and <code>_Metallic</code> / <code>_Smoothness</code> stay at their defaults (0 / 0.5) because HDRP only uses those floats when no mask map is assigned.</li>
+        <li><strong>Height is dropped in HDRP</strong> (with a console warning): HDRP Lit has no parallax mapping. Its <code>_HeightMap</code> is for tessellation displacement, which the combine does not set up.</li>
+        <li>HDRP's metallic / smoothness / occlusion remap min/max ranges are not baked (they stay at 0..1 on the atlas material), and detail maps are dropped.</li>
+      </ul>
+      <div class="callout"><p><strong>HDRP status:</strong> Tested in an HDRP project. The console line reads "maps: albedo + normal + mask" and <code>GeneratedAtlases</code> contains <code>_Atlas.asset</code>, <code>_Atlas_Normal.asset</code>, <code>_Atlas_Mask.asset</code>, plus the <code>.mat</code>. The combined mesh keeps its bump and its metallic / matte look.</p></div>
+    </article>
+
+    <article class="doc-block" id="doc-limits">
+      <h3><span class="no">12</span>Limits — read before you ship a level on this</h3>
+      <ul>
+        <li>Only the maps above are atlased. Emission maps are dropped. Smoothness sourced from the albedo alpha channel is not carried over; the atlas material takes smoothness from the metallic map's alpha.</li>
+        <li>Custom-shader materials work too: the atlas finds each material's maps by scanning its texture properties, so a shader that carries its albedo on a non-standard property name still gets its textures atlased instead of going flat. But the custom shader itself is replaced by the single atlas material, so its shader effects are dropped: the textures show with plain UV mapping, and alpha cutout is dropped.</li>
+        <li>Texture tiling is baked into the UVs and then wrapped into [0,1] (WrapAtlasUV), so a repeating texture keeps repeating across the face instead of stretching its edge pixels. An exact UV of 1.0 is kept on the tile edge, not wrapped to 0: <code>Mathf.Repeat</code> maps 1.0 to 0.0, which teleported the edge vertices of a mesh whose UVs reach 1.0 (a 3-unit floor piece) to the opposite edge of the tile and stretched and mirrored its outer strip 2x. A material that relied on Clamp with UVs outside 0-1 will wrap instead of clamping to its edge pixels.</li>
+        <li>Two materials sharing one texture but with different colours get different tiles (colour is baked into the tile), and two materials sharing all maps but with different baked scalars (metallic, smoothness, bump scale, ...) get different tiles too.</li>
+        <li>Meshes with no UVs sample the atlas corner.</li>
+        <li>Editor-only. It needs TextureImporter access, so it does not run at runtime.</li>
+        <li>Multi-material meshes are handled per submesh; each submesh goes into the atlas under its own material.</li>
+      </ul>
+    </article>
+    <article class="doc-block" id="doc-code">
+      <h3><span class="no">13</span>Code summaries</h3>
+      <p>A reference for every script in the package, with a summary of what each one does. Paths are relative to <code>Assets/InclineStudio/KitSmith/</code>. The two core scripts, <code>Constructor.cs</code> and <code>MeshTools.cs</code>, also list their key methods.</p>
+
+      <h4><code>Scripts/Constructor.cs</code></h4>
+      <p>The <strong>Constructor</strong> class is the central component of KitSmith. It manages the placement and manipulation of prefabs in the Unity Editor and organizing GameObjects in the hierarchy. The file also defines the <strong>RotationAxis</strong> enum: the axis RotateHologram turns the hologram around. Y is the default (turn a piece to face another direction); X tips it forward, Z tips it sideways, so a wall can be laid flat or a floor stood on its edge.</p>
+      <p>Key methods:</p>
+      <ul>
+        <li><strong>StartConstructor:</strong> activates the constructor.</li>
+        <li><strong>StopConstructor:</strong> deactivates the constructor.</li>
+        <li><strong>WatchSceneFocus:</strong> destroys the hologram ghost whenever keyboard focus leaves the Scene view, so a ghost left alive across focus changes cannot misbehave.</li>
+        <li><strong>Run:</strong> the main method for running the constructor logic: raycasting and hologram placement.</li>
+        <li><strong>SnapToGridAtCursor:</strong> snaps the hologram to the grid based on the cursor's position.</li>
+        <li><strong>SnapToGrid:</strong> snaps a position to the nearest grid point.</li>
+        <li><strong>RotateHologram:</strong> rotates the current hologram by a specified amount around the selected rotation axis.</li>
+        <li><strong>CycleRotationAxis:</strong> cycles the rotation axis through Y, X and Z in that order.</li>
+      </ul>
+
+      <h4><code>Scripts/ConstructorSettings.cs</code></h4>
+      <p>The <strong>ConstructorSettings</strong> class is a ScriptableObject that holds configurable key bindings and settings for the Constructor. It lets users customize key bindings for various actions in the constructor system.</p>
+
+      <h4><code>Scripts/DisplayNameAttribute.cs</code></h4>
+      <p>The <strong>DisplayNameAttribute</strong> class is a custom attribute that allows specification of a display name for components, applied to classes (particularly MonoBehaviour-derived classes) to provide a custom name in the editor.</p>
+
+      <h4><code>Scripts/Editor/ConstructorEditor.cs</code></h4>
+      <p>The <strong>ConstructorEditor</strong> class is a custom editor for the Constructor. It provides a specialized interface in the Unity Editor for managing prefabs and controlling the Constructor functionality, including the prefab palette, preview images, and the hologram.</p>
+
+      <h4><code>Scripts/Editor/KitSmithColors.cs</code></h4>
+      <p>The <strong>KitSmithColors</strong> class is the shared color access for the KitSmith inspectors. It finds the Inspector Color Settings asset (no assignment needed on the component), hands out the colors with the built-in defaults as the fallback, and draws the colored panels and bordered buttons.</p>
+
+      <h4><code>Scripts/Editor/MaterialPipelinePostprocessor.cs</code></h4>
+      <p>The <strong>MaterialPipelinePostprocessor</strong> class converts KitSmith's materials to the active render pipeline on import. It maps between Built-in (Standard), URP (Universal Render Pipeline / Lit) and HDRP (HDRP / Lit), preserving color, main texture and smoothness.</p>
+
+      <h4><code>Scripts/Editor/OrganizerEditor.cs</code></h4>
+      <p>The <strong>OrganizerEditor</strong> class is a custom inspector interface for the Organizer component. It enhances the default inspector with additional functionality specific to object organization and mesh combining.</p>
+
+      <h4><code>Scripts/Editor/Utilities.cs</code></h4>
+      <p>The <strong>Utilities</strong> class is a static class that provides common utility functions used across the KitSmith system, designed to be reusable.</p>
+
+      <h4><code>Scripts/Hologram.cs</code></h4>
+      <p>The <strong>Hologram</strong> class is used as a placeholder for visualizing where a prefab will be instantiated in an in-editor build system. It allows for the placement and preview of prefab objects directly within the Unity Editor.</p>
+
+      <h4><code>Scripts/InspectorColorSettings.cs</code></h4>
+      <p>The <strong>InspectorColorSettings</strong> class is a ScriptableObject that holds the colors for the KitSmith inspector. Edit the asset to change the colors; turn colorsEnabled off to go back to the plain inspector. Assign a different color settings asset to the Constructor to use a different set of colors.</p>
+
+      <h4><code>Scripts/MeshTools/Editor/MeshCombinerEditor.cs</code></h4>
+      <p>The <strong>MeshCombinerEditor</strong> class is a custom inspector interface for the MeshCombiner component, enhancing the default inspector with functionality specific to mesh combining.</p>
+
+      <h4><code>Scripts/MeshTools/MeshCombiner.cs</code></h4>
+      <p>The <strong>MeshCombiner</strong> class is a component that combines multiple GameObjects' meshes into a single mesh, useful for optimizing the scene by reducing the number of draw calls. It has two combine modes: Combine (one combined mesh per material) and Combine With Texture Atlas (one mesh, one material).</p>
+
+      <h4><code>Scripts/MeshTools/MeshTools.cs</code></h4>
+      <p>The <strong>MeshTools</strong> class provides utilities for combining multiple meshes into a single mesh, useful for optimizing scene rendering by reducing draw calls. Every mutation in both combine paths is registered with Undo.</p>
+      <p>Key methods:</p>
+      <ul>
+        <li><strong>CombineMeshes:</strong> combines the meshes of the specified GameObjects into single meshes, grouped by material, one combined mesh per distinct material so multi-material selections keep their look.</li>
+        <li><strong>CombineMeshesWithAtlas:</strong> combines them into one mesh with one material, packing every source texture into a single atlas texture first.</li>
+        <li><strong>TryGetAlbedoTexture:</strong> finds the material's albedo texture, whatever property the shader puts it on, preferred names first then a scan of every texture property.</li>
+        <li><strong>TryGetMapTexture:</strong> finds a map texture on the material: preferred property names first, then any texture property whose name contains one of the given parts.</li>
+        <li><strong>CollectMaterialMaps:</strong> everything the atlas path needs from one source material, as one tile key: the albedo texture and the colour baked into its tile, every other map the material has, and the scalars.</li>
+        <li><strong>BuildMapAtlas:</strong> builds one map atlas into the same tile layout as the albedo atlas so the one set of remapped UVs samples every atlas at the same tile.</li>
+        <li><strong>CopyTileIntoAtlas:</strong> copies one source texture into a rect of an atlas, scaling it to the rect size.</li>
+        <li><strong>UnpackNormalMapPixel:</strong> rebuilds one tangent-space normal from the layout a compressed normal map actually stores; a DXT5nm map keeps X in alpha and Y in green.</li>
+        <li><strong>GetScaledTilePixels:</strong> reads one source texture scaled to a size, straight from its pixels with a CPU bilinear resize, keeping the source orientation.</li>
+        <li><strong>ApplyBumpScale:</strong> scales a normal map's X/Y by the bump scale and renormalizes it, so the atlas material can run _BumpScale at 1.</li>
+        <li><strong>ApplyParallaxScale:</strong> bakes the parallax scale into a height value.</li>
+        <li><strong>WrapAtlasUV:</strong> wraps a texture-scaled UV into [0,1] for its atlas tile, so a tiling material repeats instead of stretching; a UV already inside [0,1] is left alone.</li>
+        <li><strong>SaveAtlasAssets:</strong> saves every atlas texture as a .asset and the atlas material as a .mat, under Assets/InclineStudio/KitSmith/GeneratedAtlases.</li>
+        <li><strong>ShowCombineProgress / ClearCombineProgress:</strong> show and hide the combine progress bar; editor-only, a no-op in a build.</li>
+      </ul>
+
+      <h4><code>Scripts/Organizer.cs</code></h4>
+      <p>The <strong>Organizer</strong> class organizes GameObjects in the Unity hierarchy. It assigns selected GameObjects to a specific parent, and optionally combines their meshes into a single mesh for optimization.</p>
+
+      <h4><code>Scripts/PrefabArrays.cs</code></h4>
+      <p>The <strong>PrefabArrays</strong> class is a ScriptableObject that groups prefabs together. It stores collections of prefabs and their associated UI foldout states in the Unity Editor, for organizing and using these prefab groups when instantiating objects from a hologram in the editor. Its prefabs array holds the GameObject prefabs used by the hologram instantiation system.</p>
+    </article>
+
+  </section></main><footer><div class="wrap"><strong>Incline Studio</strong><a href="/products/kitsmith/">KitSmith</a><a href="/products/envium/">Envium</a><a href="/tutorials/">Tutorials</a><a href="/support/">Support</a><span class="mono footer-note">Unity · Godot support planned</span></div></footer></body></html>

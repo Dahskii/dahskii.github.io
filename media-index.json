@@ -1,0 +1,13 @@
+---
+layout: null
+---
+[
+{%- assign first = true -%}
+{%- for file in site.static_files -%}
+  {%- if file.path contains '/assets/screenshots/' or file.path contains '/assets/videos/' -%}
+    {%- unless first -%},{%- endunless -%}
+    {{ file.path | remove_first: '/' | jsonify }}
+    {%- assign first = false -%}
+  {%- endif -%}
+{%- endfor -%}
+]
