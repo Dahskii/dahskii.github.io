@@ -31,7 +31,7 @@ Use product kitsmith or envium. YouTube IDs or HTTPS watch/share URLs work if em
 For small self-hosted files, drop MP4 (H.264/AAC recommended), WebM or OGV into assets/videos/kitsmith/ or assets/videos/envium/. They appear automatically in the site's playlist and native HTML5 player with browser controls. To customize title, description and order, use a JSON record with "file": "assets/videos/envium/01-intro.mp4" instead of youtube. Listed records come first, then unlisted files in filename order. Use YouTube or dedicated video hosting for large tutorials to avoid GitHub repository and Pages bandwidth limits.
 
 ## Purchase links
-Set products/store.json kitsmith to the verified HTTPS product listing. Until then the page uses a Unity Asset Store search link. Leave envium null until early access terms and distribution are ready; update the early-access status and copy when opening sales. This site does not process payments or host paid downloads.
+Set products/store.json kitsmith to the verified HTTPS product listing (Unity Asset Store, itch.io or another storefront). Until then the Buy Now button uses a Unity Asset Store search link. Leave envium null until early access terms and distribution are ready; update the early-access status and copy when opening sales. This site does not process payments or host paid downloads.
 
 ## Deployment
 Keep the front matter in media-index.json so Jekyll generates the file listing. If Jekyll is bypassed, the public tree fallback requires no credentials. Only committed media is listed, and it is public.
