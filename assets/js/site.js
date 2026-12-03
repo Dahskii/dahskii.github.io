@@ -33,7 +33,22 @@ function entries(product,list,cfg){
 function render(root,items){if(!items.length)return empty(root,"No videos published in this category yet.");const shell=el("div","tutorial-player"),screen=el("div","player-screen"),detail=el("div","player-details"),title=el("h3"),desc=el("p"),link=el("a"),playlist=el("div","playlist");link.target="_blank";link.rel="noopener";detail.append(title,desc,link);shell.append(screen,detail,playlist);root.replaceChildren(shell);const buttons=items.map((item,i)=>{const b=el("button","",item.title);b.type="button";b.addEventListener("click",()=>select(i));playlist.append(b);return b;});function select(i){const item=items[i];screen.replaceChildren();title.textContent=item.title;desc.textContent=item.description;desc.hidden=!item.description;buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));if(item.id){link.href="https://www.youtube.com/watch?v="+item.id;link.textContent="Watch on YouTube";const play=el("button","btn primary","Play YouTube video");play.type="button";play.addEventListener("click",()=>{const f=el("iframe");f.src="https://www.youtube-nocookie.com/embed/"+item.id+"?autoplay=1";f.title=item.title;f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";screen.replaceChildren(f);},{once:true});screen.append(play);}else{const v=el("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=url(item.file);v.addEventListener("error",()=>screen.replaceChildren(el("p","","Video unavailable. Try the direct file link below.")),{once:true});screen.append(v);link.href=v.src;link.textContent="Open video file";}}select(0);}
 async function main(){if(location.pathname==="/"||location.pathname==="/index.html"){const h=location.hash;if(h==="#docs"||/^#doc-[a-z-]+$/.test(h)){location.replace("/products/kitsmith/documentation.html"+h);return;}if(h==="#support"){location.replace("/support/");return;}}
 const gs=[...document.querySelectorAll("[data-gallery]")],ps=[...document.querySelectorAll("[data-tutorials]")];if(gs.length||ps.length){const [a,b]=await Promise.allSettled([paths(),json("/tutorials/videos.json")]);const list=a.status==="fulfilled"?a.value:[];for(const g of gs){if(a.status==="rejected")empty(g,"Screenshot gallery temporarily unavailable.");else gallery(g,list);}for(const p of ps){const items=entries(p.dataset.tutorials,list,b.status==="fulfilled"?b.value:[]).filter(x=>!p.dataset.category||x.category===p.dataset.category);if(!items.length&&(a.status==="rejected"||b.status==="rejected"))empty(p,"Video library temporarily unavailable.");else render(p,items);}}}
-async function store(){const links=[...document.querySelectorAll("[data-store]")];if(!links.length)return;try{const c=await json("/products/store.json");for(const a of links){const v=c[a.dataset.store];if(typeof v!=="string"||!v)continue;const u=new URL(v);if(u.protocol!=="https:")continue;a.href=u.href;a.hidden=false;if(a.dataset.store==="kitsmith")a.textContent="Buy Now";else if(a.dataset.store==="envium")a.textContent="Purchase early access";for(const status of document.querySelectorAll("[data-download-pending]"))if(status.dataset.downloadPending===a.dataset.store)status.hidden=true;}}catch{}}
+async function store(){
+ const links=[...document.querySelectorAll("[data-store]")];
+ if(!links.length)return;
+ let config;
+ try{config=await json("/products/store.json");}catch{return;}
+ const labels={kitsmith:"Buy Now",envium:"Purchase early access",gittools_unity:"Download Unity edition",gittools_godot:"Download Godot edition",gittools_unity_source:"Source on GitHub",gittools_godot_source:"Source on GitHub"};
+ for(const a of links){
+  const key=a.dataset.store,v=config?.[key];
+  if(typeof v!=="string"||!v)continue;
+  let u;try{u=new URL(v);}catch{continue;}
+  if(u.protocol!=="https:")continue;
+  a.href=u.href;a.hidden=false;
+  if(Object.prototype.hasOwnProperty.call(labels,key))a.textContent=labels[key];
+  for(const status of document.querySelectorAll("[data-download-pending]"))if(status.dataset.downloadPending===key)status.hidden=true;
+ }
+}
 
 function httpsUrl(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:null;}catch{return null;}}
 function renderReviews(root,items){
