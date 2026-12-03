@@ -1,8 +1,8 @@
 {
   "kitsmith": null,
   "envium": null,
-  "gittools_unity": null,
+  "gittools_unity": "https://incline-studio.itch.io/incline-gittools",
   "gittools_unity_source": null,
-  "gittools_godot": null,
+  "gittools_godot": "https://incline-studio.itch.io/incline-gittools",
   "gittools_godot_source": null
 }

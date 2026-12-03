@@ -64,3 +64,5 @@ Keep the front matter in media-index.json so Jekyll generates the file listing. 
 The public product page uses assets/images/gittools/showcase.webp and background.webp. The screenshot gallery groups ordered files by unity- or godot- filename prefix. Use the provided artwork ZIP to populate these paths before deploying.
 Set gittools_unity and gittools_godot in products/store.json to verified public HTTPS package/listing URLs, and gittools_unity_source and gittools_godot_source to the public source URLs when the repositories are made public. Each null field remains hidden; the edition's pending-download note disappears when its package URL is configured. Do not link private repositories as public downloads.
 The Unity and Godot guides are based on their v1.0.0 READMEs, changelogs, release verification records and editor interfaces. Update compatibility statements and release notes when additional testing is complete.
+
+GitTools distribution is currently https://incline-studio.itch.io/incline-gittools for both editions. Source is included in downloads. Keep the separate GitHub source URLs null until public repositories are ready.
