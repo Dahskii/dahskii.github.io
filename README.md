@@ -69,3 +69,5 @@ GitTools distribution is currently https://incline-studio.itch.io/incline-gittoo
 
 ## KitSmith artwork
 Place the approved artwork in assets/images/kitsmith/showcase.webp and assets/images/kitsmith/background.webp. Both are 1672 × 941 pixels. The homepage and KitSmith page share the showcase; the product hero uses the background. Keep promotional artwork separate from the real screenshot gallery. Upload screenshots and videos to the existing product media directories when available.
+
+Media discovery requests a fresh deployed media index on each page load. If an expected gallery has no matches or the index is unavailable, the public GitHub tree is checked as a fallback. Spaces in filenames are URL-encoded automatically; no manual index edits or filename changes are needed.
