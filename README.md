@@ -4,6 +4,9 @@ Static GitHub Pages site. Main branch holds the website; CNAME is unchanged.
 
 ## Structure
 - / : studio homepage
+- /products/gittools/ : free dual-engine GitTools product
+- /products/gittools/documentation.html : GitTools guide
+- /docs/ : documentation hub
 - /products/kitsmith/ : released product
 - /products/kitsmith/documentation.html : original complete 13-section guide
 - /products/envium/ : development showcase and roadmap
@@ -12,7 +15,7 @@ Static GitHub Pages site. Main branch holds the website; CNAME is unchanged.
 - assets/css/site.css and assets/js/site.js : shared design and media logic
 
 ## Add screenshots (no HTML edits)
-Drop PNG, JPG, JPEG, WebP, GIF or AVIF into assets/screenshots/kitsmith/ or assets/screenshots/envium/ and commit to main. The deployed Jekyll media-index.json lists the files automatically; a public GitHub tree API fallback works if Jekyll is bypassed (anonymous rate limits apply). Filenames become captions; prefix with 01-, 02-, etc. for ordering. Images open full size in a new tab. Do not commit private images.
+Drop PNG, JPG, JPEG, WebP, GIF or AVIF into assets/screenshots/kitsmith/, assets/screenshots/envium/ or assets/screenshots/gittools/ and commit to main. The deployed Jekyll media-index.json lists the files automatically; a public GitHub tree API fallback works if Jekyll is bypassed (anonymous rate limits apply). Filenames become captions; prefix with 01-, 02-, etc. for ordering. Images open full size in a new tab. Do not commit private images.
 
 ## Add videos: demonstrations, tutorials and development vlogs
 Edit tutorials/videos.json, initially an empty array. Example (replace the ID):
@@ -27,12 +30,12 @@ Edit tutorials/videos.json, initially an empty array. Example (replace the ID):
   }
 ]
 ```
-Use product kitsmith or envium and category demonstrations, tutorials or dev-vlogs. Missing or unrecognized categories default to tutorials (unless inferred from a native file folder). YouTube IDs or HTTPS watch/share URLs work if embedding is enabled. The privacy-enhanced YouTube embed loads only after the visitor clicks Play; the original YouTube link remains available. YouTube controls and terms apply.
+Use product kitsmith, envium or gittools and category demonstrations, tutorials or dev-vlogs. Missing or unrecognized categories default to tutorials (unless inferred from a native file folder). YouTube IDs or HTTPS watch/share URLs work if embedding is enabled. The privacy-enhanced YouTube embed loads only after the visitor clicks Play; the original YouTube link remains available. YouTube controls and terms apply.
 
-For small self-hosted files, drop MP4 (H.264/AAC recommended), WebM or OGV into assets/videos/<product>/demonstrations/, assets/videos/<product>/tutorials/ or assets/videos/<product>/dev-vlogs/. Replace <product> with kitsmith or envium. Existing files directly under the product folder are still recognized as tutorials. They appear automatically in the site's playlist and native HTML5 player with browser controls. To customize title, description and order, use a JSON record with "file": "assets/videos/envium/tutorials/01-intro.mp4" instead of youtube. Listed records come first, then unlisted files in filename order. Use YouTube or dedicated video hosting for large tutorials to avoid GitHub repository and Pages bandwidth limits.
+For small self-hosted files, drop MP4 (H.264/AAC recommended), WebM or OGV into assets/videos/<product>/demonstrations/, assets/videos/<product>/tutorials/ or assets/videos/<product>/dev-vlogs/. Replace <product> with kitsmith, envium or gittools. Existing files directly under the product folder are still recognized as tutorials. They appear automatically in the site's playlist and native HTML5 player with browser controls. To customize title, description and order, use a JSON record with "file": "assets/videos/envium/tutorials/01-intro.mp4" instead of youtube. Listed records come first, then unlisted files in filename order. Use YouTube or dedicated video hosting for large tutorials to avoid GitHub repository and Pages bandwidth limits.
 
 ## Product reviews
-Edit products/kitsmith/reviews.json or products/envium/reviews.json. Both start empty; no sample reviews are published. The format below is an illustrative schema only:
+Edit products/kitsmith/reviews.json, products/envium/reviews.json or products/gittools/reviews.json. These start empty; no sample reviews are published. The format below is an illustrative schema only:
 ```json
 {
   "marketplaceUrl": null,
@@ -56,3 +59,8 @@ Set products/store.json kitsmith to the verified HTTPS product listing (Unity As
 
 ## Deployment
 Keep the front matter in media-index.json so Jekyll generates the file listing. If Jekyll is bypassed, the public tree fallback requires no credentials. Only committed media is listed, and it is public.
+
+## Incline GitTools launch
+The public product page uses assets/images/gittools/showcase.webp and background.webp. The screenshot gallery groups ordered files by unity- or godot- filename prefix. Use the provided artwork ZIP to populate these paths before deploying.
+Set gittools_unity and gittools_godot in products/store.json to verified public HTTPS package/listing URLs, and gittools_unity_source and gittools_godot_source to the public source URLs when the repositories are made public. Each null field remains hidden; the edition's pending-download note disappears when its package URL is configured. Do not link private repositories as public downloads.
+The Unity and Godot guides are based on their v1.0.0 READMEs, changelogs, release verification records and editor interfaces. Update compatibility statements and release notes when additional testing is complete.
