@@ -179,3 +179,16 @@ footer a{color:var(--muted)}
 .gittools-gallery img{height:auto;aspect-ratio:auto;object-fit:contain}
 @media(max-width:760px){.gittools-hero-grid,.gittools-home-card{grid-template-columns:1fr}.gittools-hero{padding:32px 0}.gittools-showcase{max-width:620px;margin-inline:auto}}
 @media(max-width:480px){.gittools-edition .btns{flex-direction:column;align-items:stretch}}
+
+/* Shared showcase layout for the studio homepage and KitSmith. */
+.kitsmith-hero{background-image:url('/assets/images/kitsmith/background.webp')}
+.kitsmith-hero .gittools-showcase img,.kitsmith-home-card .gittools-home-image img{aspect-ratio:auto 1672/941;object-fit:contain}
+.studio-hero{background-image:radial-gradient(ellipse at 75% 15%,#243349 0%,#18202b 48%,#111720 100%)}
+.studio-showcase img{aspect-ratio:auto 3/2}
+.studio-product-stack{display:grid;gap:18px}
+.studio-product-stack .gittools-home-card{margin-bottom:0}
+.studio-envium-card .btns{margin-top:18px}
+.kitsmith-price{font-size:2.35rem;line-height:1.2;font-weight:800;color:var(--ink)!important}
+.kitsmith-gallery img{height:auto;aspect-ratio:auto;object-fit:contain}
+.kitsmith-hero[id]{scroll-margin-top:80px}
+@media(max-width:640px){.studio-hero .gittools-showcase,.kitsmith-hero .gittools-showcase{max-width:100%}.kitsmith-hero[id]{scroll-margin-top:145px}}

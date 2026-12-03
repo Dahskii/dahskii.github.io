@@ -55,7 +55,7 @@ Edit products/kitsmith/reviews.json, products/envium/reviews.json or products/gi
 Name and text are required; rating (integer 1–5), title, date (YYYY-MM-DD), source and original HTTPS review URL are optional. Entries display in the JSON order. Use actual feedback with permission to republish, not fabricated reviews. Do not label reviews as verified purchases unless independently verified. Set marketplaceUrl to an actual product review page URL to enable the external link. Email submission uses the existing support address; review publication is manually moderated. There is no public database or automatic posting. Keep private contact details out of the public repository. Include critical feedback fairly; do not condition incentives on positive reviews.
 
 ## Purchase links
-Set products/store.json kitsmith to the verified HTTPS product listing (Unity Asset Store, itch.io or another storefront). Until then the Buy Now button uses a Unity Asset Store search link. Leave envium null until early access terms and distribution are ready; update the early-access status and copy when opening sales. This site does not process payments or host paid downloads.
+KitSmith is distributed through https://incline-studio.itch.io/kitsmith at $15 USD. Set products/store.json kitsmith to the current HTTPS listing URL and keep the direct HTML fallback link on the product page in sync. Leave envium null until early access terms and distribution are ready; update the early-access status and copy when opening sales. This site does not process payments or host paid downloads.
 
 ## Deployment
 Keep the front matter in media-index.json so Jekyll generates the file listing. If Jekyll is bypassed, the public tree fallback requires no credentials. Only committed media is listed, and it is public.
@@ -66,3 +66,6 @@ Set gittools_unity and gittools_godot in products/store.json to verified public 
 The Unity and Godot guides are based on their v1.0.0 READMEs, changelogs, release verification records and editor interfaces. Update compatibility statements and release notes when additional testing is complete.
 
 GitTools distribution is currently https://incline-studio.itch.io/incline-gittools for both editions. Source is included in downloads. Keep the separate GitHub source URLs null until public repositories are ready.
+
+## KitSmith artwork
+Place the approved artwork in assets/images/kitsmith/showcase.webp and assets/images/kitsmith/background.webp. Both are 1672 × 941 pixels. The homepage and KitSmith page share the showcase; the product hero uses the background. Keep promotional artwork separate from the real screenshot gallery. Upload screenshots and videos to the existing product media directories when available.
