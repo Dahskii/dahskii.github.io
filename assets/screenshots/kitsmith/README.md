@@ -1,1 +1,1 @@
-Drop public screenshots for kitsmith here. See the repository README for supported formats and ordering.
+Add real KitSmith screenshots here, ideally named 01-unity-... or 01-godot-... with descriptive filenames. The site discovers images automatically. Existing November screenshots show earlier Unity development; distinguish updated release screenshots by engine and feature. Promotional artwork belongs in assets/images/kitsmith/.

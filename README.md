@@ -7,8 +7,8 @@ Static GitHub Pages site. Main branch holds the website; CNAME is unchanged.
 - /products/gittools/ : free dual-engine GitTools product
 - /products/gittools/documentation.html : GitTools guide
 - /docs/ : documentation hub
-- /products/kitsmith/ : released product
-- /products/kitsmith/documentation.html : original complete 13-section guide
+- /products/kitsmith/ : shared Unity/Godot product and release status
+- /products/kitsmith/documentation.html : Unity 1.5 web guide and Godot 1.0.0 PDF guides
 - /products/envium/ : development showcase and roadmap
 - /tutorials/ : video library
 - /support/ : contact and support
@@ -55,7 +55,7 @@ Edit products/kitsmith/reviews.json, products/envium/reviews.json or products/gi
 Name and text are required; rating (integer 1–5), title, date (YYYY-MM-DD), source and original HTTPS review URL are optional. Entries display in the JSON order. Use actual feedback with permission to republish, not fabricated reviews. Do not label reviews as verified purchases unless independently verified. Set marketplaceUrl to an actual product review page URL to enable the external link. Email submission uses the existing support address; review publication is manually moderated. There is no public database or automatic posting. Keep private contact details out of the public repository. Include critical feedback fairly; do not condition incentives on positive reviews.
 
 ## Purchase links
-KitSmith is distributed through https://incline-studio.itch.io/kitsmith at $15 USD. Set products/store.json kitsmith to the current HTTPS listing URL and keep the direct HTML fallback link on the product page in sync. Leave envium null until early access terms and distribution are ready; update the early-access status and copy when opening sales. This site does not process payments or host paid downloads.
+KitSmith is distributed through https://incline-studio.itch.io/kitsmith at $15 USD. The listing is shared by Unity and Godot; one purchase covers supported engine editions. Before each launch, update the homepage and product release-status copy only after the corresponding file is actually published. Unity 1.5 and Godot 1.0.0 are currently described as prepared, not downloadable. Set products/store.json kitsmith to the current HTTPS listing URL and keep the direct HTML fallback link on the product page in sync. Leave envium null until early access terms and distribution are ready; update the early-access status and copy when opening sales. This site does not process payments or host paid downloads.
 
 ## Deployment
 Keep the front matter in media-index.json so Jekyll generates the file listing. If Jekyll is bypassed, the public tree fallback requires no credentials. Only committed media is listed, and it is public.
@@ -71,3 +71,6 @@ GitTools distribution is currently https://incline-studio.itch.io/incline-gittoo
 Place the approved artwork in assets/images/kitsmith/showcase.webp and assets/images/kitsmith/background.webp. Both are 1672 × 941 pixels. The homepage and KitSmith page share the showcase; the product hero uses the background. Keep promotional artwork separate from the real screenshot gallery. Upload screenshots and videos to the existing product media directories when available.
 
 Media discovery requests a fresh deployed media index on each page load. If an expected gallery has no matches or the index is unavailable, the public GitHub tree is checked as a fallback. Spaces in filenames are URL-encoded automatically; no manual index edits or filename changes are needed.
+
+## KitSmith guides and release media
+Godot PDF guides are in assets/docs/kitsmith/. Add the finalized Unity PDF as `assets/docs/kitsmith/KitSmith_Unity_1.5_User_Guide.pdf` and link it from the Unity section of the documentation page once uploaded. The web guide is already current for 1.5. Add real screenshots with clear Unity/Godot names and videos through the existing media system. No video URLs have been invented. Keep earlier screenshot captions distinct from new release media.
