@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "product": "kitsmith",
+    "category": "demonstrations",
+    "title": "KitSmith for Godot | Level Building Showcase",
+    "youtube": "https://www.youtube.com/watch?v=2WlQhFDj9Fg",
+    "description": "Explore the included KitSmith demo level, then watch a time-lapse of the complete environment construction process using KitSmith in the Godot editor."
+  }
+]
