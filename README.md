@@ -74,3 +74,6 @@ Media discovery requests a fresh deployed media index on each page load. If an e
 
 ## KitSmith guides and release media
 Godot PDF guides are in assets/docs/kitsmith/. Add the finalized Unity PDF as `assets/docs/kitsmith/KitSmith_Unity_1.5_User_Guide.pdf` and link it from the Unity section of the documentation page once uploaded. The web guide is current for 1.5, including tested pipeline support, native and guarded atlas restrictions, and the automatic demo material converter. Add real screenshots with clear Unity/Godot names and videos through the existing media system. No video URLs have been invented. Keep earlier screenshot captions distinct from new release media.
+
+## Conditional media visibility
+Screenshot sections, individual engine galleries, video categories, product sections in the video library, and their navigation links are hidden until matching media exists. The site-wide Videos links appear when any valid video entry or native video file exists. Empty or unavailable media does not render placeholder cards; adding supported media automatically reveals its section on the next page load. Reviews and release notes are unaffected.

@@ -27,7 +27,44 @@ async function paths(galleries=[]){
   return mediaPaths([...(local||[]),...a.tree.filter(x=>x.type==="blob").map(x=>x.path)]);
  }catch(e){if(local!==null)return local;throw e;}
 }
-function gallery(root,list){const files=galleryFiles(root,list);if(!files.length)return empty(root,"Screenshots will appear here when published.");root.replaceChildren();for(const p of files){const f=el("figure"),a=el("a"),img=el("img");a.href=url(p);a.target="_blank";a.rel="noopener";img.src=a.href;img.alt=label(p);img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{f.remove();if(!root.children.length)empty(root,"Screenshots unavailable.");},{once:true});a.append(img);f.append(a,el("figcaption","",label(p)));root.append(f);}}
+// Media sections and their links are hidden by default in HTML. Reveal only
+// sections containing rendered media; a failed image can hide an empty gallery again.
+const products=["gittools","kitsmith","envium"];
+let availableVideos=new Set();
+function refreshMediaVisibility(){
+ const sections=[...document.querySelectorAll("[data-media-section]")];
+ for(const section of sections){
+  section.hidden=![...section.querySelectorAll("[data-gallery],[data-tutorials]")].some(root=>root.dataset.mediaReady==="true");
+ }
+ for(const link of document.querySelectorAll("[data-media-link]")){
+  const href=link.getAttribute("href")||"";
+  if(href.startsWith("/tutorials/")){
+   const product=href.split("#")[1];
+   link.hidden=product?!availableVideos.has(product):availableVideos.size===0;
+  }else if(href.startsWith("#")){
+   const target=document.getElementById(href.slice(1));
+   link.hidden=!target||target.hidden;
+  }
+ }
+ for(const nav of document.querySelectorAll("[data-media-nav]")){
+  nav.hidden=![...nav.querySelectorAll("a")].some(link=>!link.hidden);
+ }
+}
+function gallery(root,list){
+ const files=galleryFiles(root,list);
+ root.replaceChildren();
+ root.dataset.mediaReady=String(files.length>0);
+ for(const p of files){
+  const f=el("figure"),a=el("a"),img=el("img");
+  a.href=url(p);a.target="_blank";a.rel="noopener";
+  img.src=a.href;img.alt=label(p);img.loading="lazy";img.decoding="async";
+  img.addEventListener("error",()=>{
+   f.remove();root.dataset.mediaReady=String(root.childElementCount>0);
+   refreshMediaVisibility();
+  },{once:true});
+  a.append(img);f.append(a,el("figcaption","",label(p)));root.append(f);
+ }
+}
 function youtubeId(s){if(typeof s!=="string")return null;if(/^[\w-]{11}$/.test(s))return s;try{const u=new URL(s);if(u.protocol!=="https:")return null;let id=null;if(u.hostname==="youtu.be")id=u.pathname.split("/")[1];else if(["youtube.com","www.youtube.com","m.youtube.com","www.youtube-nocookie.com"].includes(u.hostname))id=u.searchParams.get("v")||(/^\/(embed|shorts|live)\//.test(u.pathname)?u.pathname.split("/")[2]:null);return /^[\w-]{11}$/.test(id||"")?id:null;}catch{return null;}}
 function categoryOf(file, prefix, category) {
  const types=["demonstrations","tutorials","dev-vlogs"];
@@ -49,9 +86,23 @@ function entries(product,list,cfg){
  }
  return result;
 }
-function render(root,items){if(!items.length)return empty(root,"No videos published in this category yet.");const shell=el("div","tutorial-player"),screen=el("div","player-screen"),detail=el("div","player-details"),title=el("h3"),desc=el("p"),link=el("a"),playlist=el("div","playlist");link.target="_blank";link.rel="noopener";detail.append(title,desc,link);shell.append(screen,detail,playlist);root.replaceChildren(shell);const buttons=items.map((item,i)=>{const b=el("button","",item.title);b.type="button";b.addEventListener("click",()=>select(i));playlist.append(b);return b;});function select(i){const item=items[i];screen.replaceChildren();title.textContent=item.title;desc.textContent=item.description;desc.hidden=!item.description;buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));if(item.id){link.href="https://www.youtube.com/watch?v="+item.id;link.textContent="Watch on YouTube";const play=el("button","btn primary","Play YouTube video");play.type="button";play.addEventListener("click",()=>{const f=el("iframe");f.src="https://www.youtube-nocookie.com/embed/"+item.id+"?autoplay=1";f.title=item.title;f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";screen.replaceChildren(f);},{once:true});screen.append(play);}else{const v=el("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=url(item.file);v.addEventListener("error",()=>screen.replaceChildren(el("p","","Video unavailable. Try the direct file link below.")),{once:true});screen.append(v);link.href=v.src;link.textContent="Open video file";}}select(0);}
+function render(root,items){root.dataset.mediaReady=String(items.length>0);if(!items.length){root.replaceChildren();return;}const shell=el("div","tutorial-player"),screen=el("div","player-screen"),detail=el("div","player-details"),title=el("h3"),desc=el("p"),link=el("a"),playlist=el("div","playlist");link.target="_blank";link.rel="noopener";detail.append(title,desc,link);shell.append(screen,detail,playlist);root.replaceChildren(shell);const buttons=items.map((item,i)=>{const b=el("button","",item.title);b.type="button";b.addEventListener("click",()=>select(i));playlist.append(b);return b;});function select(i){const item=items[i];screen.replaceChildren();title.textContent=item.title;desc.textContent=item.description;desc.hidden=!item.description;buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));if(item.id){link.href="https://www.youtube.com/watch?v="+item.id;link.textContent="Watch on YouTube";const play=el("button","btn primary","Play YouTube video");play.type="button";play.addEventListener("click",()=>{const f=el("iframe");f.src="https://www.youtube-nocookie.com/embed/"+item.id+"?autoplay=1";f.title=item.title;f.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";screen.replaceChildren(f);},{once:true});screen.append(play);}else{const v=el("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=url(item.file);v.addEventListener("error",()=>screen.replaceChildren(el("p","","Video unavailable. Try the direct file link below.")),{once:true});screen.append(v);link.href=v.src;link.textContent="Open video file";}}select(0);}
 async function main(){if(location.pathname==="/"||location.pathname==="/index.html"){const h=location.hash;if(h==="#docs"||/^#doc-[a-z-]+$/.test(h)){location.replace("/products/kitsmith/documentation.html"+h);return;}if(h==="#support"){location.replace("/support/");return;}}
-const gs=[...document.querySelectorAll("[data-gallery]")],ps=[...document.querySelectorAll("[data-tutorials]")];if(gs.length||ps.length){const [a,b]=await Promise.allSettled([paths(gs),json("/tutorials/videos.json")]);const list=a.status==="fulfilled"?a.value:[];for(const g of gs){if(a.status==="rejected")empty(g,"Screenshot gallery temporarily unavailable.");else gallery(g,list);}for(const p of ps){const items=entries(p.dataset.tutorials,list,b.status==="fulfilled"?b.value:[]).filter(x=>!p.dataset.category||x.category===p.dataset.category);if(!items.length&&(a.status==="rejected"||b.status==="rejected"))empty(p,"Video library temporarily unavailable.");else render(p,items);}}}
+const gs=[...document.querySelectorAll("[data-gallery]")],ps=[...document.querySelectorAll("[data-tutorials]")];
+ const links=document.querySelectorAll("[data-media-link]");
+ if(!gs.length&&!ps.length&&!links.length)return;
+ const [a,b]=await Promise.allSettled([paths(gs),json("/tutorials/videos.json?v="+Date.now(),{cache:"no-store"})]);
+ const list=a.status==="fulfilled"?a.value:[],cfg=b.status==="fulfilled"?b.value:[];
+ const byProduct=new Map(products.map(product=>[product,entries(product,list,cfg)]));
+ availableVideos=new Set(products.filter(product=>byProduct.get(product).length>0));
+ for(const g of gs)gallery(g,list);
+ for(const p of ps){
+  const items=(byProduct.get(p.dataset.tutorials)||[]).filter(x=>!p.dataset.category||x.category===p.dataset.category);
+  render(p,items);
+ }
+ refreshMediaVisibility();
+}
+
 async function store(){
  const links=[...document.querySelectorAll("[data-store]")];
  if(!links.length)return;
