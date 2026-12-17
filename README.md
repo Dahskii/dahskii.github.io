@@ -9,13 +9,14 @@ Static GitHub Pages site. Main branch holds the website; CNAME is unchanged.
 - /docs/ : documentation hub
 - /products/kitsmith/ : shared Unity/Godot product and release status
 - /products/kitsmith/documentation.html : Unity 1.5 web guide and Godot 1.0.0 PDF guides
+- /products/tree-generator/ : upcoming standalone Unity URP Tree Generator ($24.99)
 - /products/envium/ : development showcase and roadmap
 - /tutorials/ : video library
 - /support/ : contact and support
 - assets/css/site.css and assets/js/site.js : shared design and media logic
 
 ## Add screenshots (no HTML edits)
-Drop PNG, JPG, JPEG, WebP, GIF or AVIF into assets/screenshots/kitsmith/, assets/screenshots/envium/ or assets/screenshots/gittools/ and commit to main. The deployed Jekyll media-index.json lists the files automatically; a public GitHub tree API fallback works if Jekyll is bypassed (anonymous rate limits apply). Filenames become captions; prefix with 01-, 02-, etc. for ordering. Images open full size in a new tab. Do not commit private images.
+Drop PNG, JPG, JPEG, WebP, GIF or AVIF into assets/screenshots/kitsmith/, assets/screenshots/envium/, assets/screenshots/gittools/ or assets/screenshots/tree-generator/ and commit to main. The deployed Jekyll media-index.json lists the files automatically; a public GitHub tree API fallback works if Jekyll is bypassed (anonymous rate limits apply). Filenames become captions; prefix with 01-, 02-, etc. for ordering. Images open full size in a new tab. Do not commit private images.
 
 ## Add videos: demonstrations, tutorials and development vlogs
 Edit tutorials/videos.json, initially an empty array. Example (replace the ID):
@@ -77,3 +78,6 @@ Godot PDF guides are in assets/docs/kitsmith/. Add the finalized Unity PDF as `a
 
 ## Conditional media visibility
 Screenshot sections, individual engine galleries, video categories, product sections in the video library, and their navigation links are hidden until matching media exists. The site-wide Videos links appear when any valid video entry or native video file exists. Empty or unavailable media does not render placeholder cards; adding supported media automatically reveals its section on the next page load. Reviews and release notes are unaffected.
+
+## Incline Tree Generator media
+Place approved branding in `assets/images/tree-generator/` using basenames `cover` (or `showcase`), `background`, and `logo`. WebP is preferred, but PNG, JPG, JPEG, AVIF and GIF are supported. The homepage and product page share the cover; the product page also displays the background artwork and logo. Missing art stays hidden. Put real screenshots in `assets/screenshots/tree-generator/` with descriptive filenames (e.g. `01-editor-overview.png`); the gallery automatically lists supported images in filename order and hides itself until images exist. No manual HTML or media-index edits are needed after uploading. Keep purchase links disabled until itch.io release is confirmed.

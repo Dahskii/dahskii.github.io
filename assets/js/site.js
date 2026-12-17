@@ -1,7 +1,7 @@
 (()=>{
 "use strict";
 const images=/\.(png|jpe?g|webp|gif|avif)$/i, videos=/\.(mp4|webm|ogv)$/i;
-const isMedia=p=>typeof p==="string"&&/^assets\/(screenshots|videos)\/(kitsmith|envium|gittools|tree-generator)\//.test(p)&&!p.split("/").some(s=>s===".."||s===".");
+const isMedia=p=>typeof p==="string"&&(/^assets\/(screenshots|videos)\/(kitsmith|envium|gittools|tree-generator)\//.test(p)||p.startsWith("assets/images/tree-generator/"))&&!p.split("/").some(s=>s===".."||s===".");
 const url=p=>"/"+p.split("/").map(encodeURIComponent).join("/");
 const label=p=>p.split("/").pop().replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/^\d+\s+/,"").trim();
 const el=(tag,cls="",txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
@@ -9,6 +9,32 @@ const empty=(r,t)=>r.replaceChildren(el("p","empty",t));
 async function json(u,options={}){const r=await fetch(u,{headers:{Accept:"application/json"},...options});if(!r.ok)throw Error("HTTP "+r.status);return r.json();}
 const galleryFiles=(root,list)=>list.filter(p=>p.startsWith("assets/screenshots/"+root.dataset.gallery+"/")&&images.test(p)&&(!root.dataset.galleryPrefix||p.split("/").pop().replace(/^\d+-/,"").startsWith(root.dataset.galleryPrefix)));
 const mediaPaths=list=>[...new Set(list.filter(isMedia).filter(p=>images.test(p)||videos.test(p)))].sort();
+const artDir="assets/images/tree-generator/";
+const artNames={cover:["cover","showcase"],logo:["logo"],background:["background"]};
+const artExtensions=["webp","png","jpg","jpeg","avif","gif"];
+function treeArtwork(list){
+ for(const img of document.querySelectorAll("[data-tree-art]")){
+  const names=artNames[img.dataset.treeArt];if(!names)continue;
+  const preferred=names.flatMap(name=>artExtensions.map(ext=>artDir+name+"."+ext));
+  const available=preferred.flatMap(path=>list.filter(p=>p.toLowerCase()===path.toLowerCase()));
+  // Try files in the generated index first. Direct paths also work if both indexes are unavailable.
+  const candidates=[...new Set([...available,...preferred])];
+  const container=img.closest("[data-art-container]")||img;
+  let i=0;
+  function next(){
+   if(i>=candidates.length){img.removeAttribute("src");return;}
+   img.src=url(candidates[i++]);
+  }
+  img.addEventListener("error",next);
+  img.addEventListener("load",()=>{
+   img.removeEventListener("error",next);
+   img.hidden=false;container.hidden=false;
+   const card=container.closest("#tree-generator");
+   if(card)card.classList.add("gittools-home-card");
+  },{once:true});
+  next();
+ }
+}
 async function paths(galleries=[]){
  // A newly deployed index must not be masked by an older browser or CDN response.
  const fresh="?v="+Date.now();
@@ -90,11 +116,12 @@ function render(root,items){root.dataset.mediaReady=String(items.length>0);if(!i
 async function main(){if(location.pathname==="/"||location.pathname==="/index.html"){const h=location.hash;if(h==="#docs"||/^#doc-[a-z-]+$/.test(h)){location.replace("/products/kitsmith/documentation.html"+h);return;}if(h==="#support"){location.replace("/support/");return;}}
 const gs=[...document.querySelectorAll("[data-gallery]")],ps=[...document.querySelectorAll("[data-tutorials]")];
  const links=document.querySelectorAll("[data-media-link]");
- if(!gs.length&&!ps.length&&!links.length)return;
+ if(!gs.length&&!ps.length&&!links.length&&!document.querySelector("[data-tree-art]"))return;
  const [a,b]=await Promise.allSettled([paths(gs),json("/tutorials/videos.json?v="+Date.now(),{cache:"no-store"})]);
  const list=a.status==="fulfilled"?a.value:[],cfg=b.status==="fulfilled"?b.value:[];
  const byProduct=new Map(products.map(product=>[product,entries(product,list,cfg)]));
  availableVideos=new Set(products.filter(product=>byProduct.get(product).length>0));
+ treeArtwork(list);
  for(const g of gs)gallery(g,list);
  for(const p of ps){
   const items=(byProduct.get(p.dataset.tutorials)||[]).filter(x=>!p.dataset.category||x.category===p.dataset.category);
