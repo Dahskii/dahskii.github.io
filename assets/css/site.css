@@ -192,3 +192,7 @@ footer a{color:var(--muted)}
 .kitsmith-gallery img{height:auto;aspect-ratio:auto;object-fit:contain}
 .kitsmith-hero[id]{scroll-margin-top:80px}
 @media(max-width:640px){.studio-hero .gittools-showcase,.kitsmith-hero .gittools-showcase{max-width:100%}.kitsmith-hero[id]{scroll-margin-top:145px}}
+
+/* Tree Generator uses the shared artwork-backed product hero. */
+.tree-generator-hero{background-image:url('/assets/images/tree-generator/background.webp')}
+.tree-generator-hero .gittools-showcase img{aspect-ratio:auto 3/2;object-fit:contain}
