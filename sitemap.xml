@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.inclinestudio.us.ci/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://www.inclinestudio.us.ci/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://www.inclinestudio.us.ci/docs/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://www.inclinestudio.us.ci/products/envium/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://www.inclinestudio.us.ci/products/gittools/</loc></url>
@@ -9,4 +9,5 @@
   <url><loc>https://www.inclinestudio.us.ci/products/kitsmith/documentation.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://www.inclinestudio.us.ci/support/</loc></url>
   <url><loc>https://www.inclinestudio.us.ci/tutorials/</loc></url>
+  <url><loc>https://www.inclinestudio.us.ci/products/tree-generator/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

@@ -1,7 +1,7 @@
 (()=>{
 "use strict";
 const images=/\.(png|jpe?g|webp|gif|avif)$/i, videos=/\.(mp4|webm|ogv)$/i;
-const isMedia=p=>typeof p==="string"&&/^assets\/(screenshots|videos)\/(kitsmith|envium|gittools)\//.test(p)&&!p.split("/").some(s=>s===".."||s===".");
+const isMedia=p=>typeof p==="string"&&/^assets\/(screenshots|videos)\/(kitsmith|envium|gittools|tree-generator)\//.test(p)&&!p.split("/").some(s=>s===".."||s===".");
 const url=p=>"/"+p.split("/").map(encodeURIComponent).join("/");
 const label=p=>p.split("/").pop().replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/^\d+\s+/,"").trim();
 const el=(tag,cls="",txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
@@ -29,7 +29,7 @@ async function paths(galleries=[]){
 }
 // Media sections and their links are hidden by default in HTML. Reveal only
 // sections containing rendered media; a failed image can hide an empty gallery again.
-const products=["gittools","kitsmith","envium"];
+const products=["gittools","kitsmith","envium","tree-generator"];
 let availableVideos=new Set();
 function refreshMediaVisibility(){
  const sections=[...document.querySelectorAll("[data-media-section]")];
