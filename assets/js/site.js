@@ -135,7 +135,7 @@ async function store(){
  if(!links.length)return;
  let config;
  try{config=await json("/products/store.json");}catch{return;}
- const labels={kitsmith:"Buy Now",envium:"Purchase early access",gittools_unity:"Download Unity edition",gittools_godot:"Download Godot edition",gittools_unity_source:"Source on GitHub",gittools_godot_source:"Source on GitHub"};
+ const labels={kitsmith:"Buy Now",envium:"Get Envium",gittools_unity:"Download Unity edition",gittools_godot:"Download Godot edition",gittools_unity_source:"Source on GitHub",gittools_godot_source:"Source on GitHub"};
  for(const a of links){
   const key=a.dataset.store,v=config?.[key];
   if(typeof v!=="string"||!v)continue;
